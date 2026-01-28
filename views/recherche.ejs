@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recherche Produits - Magasin</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+    nav { background-color: #333; padding: 10px; margin-bottom: 20px; }
+    nav a { color: white; text-decoration: none; margin-right: 15px; padding: 5px 10px; border-radius: 4px; }
+    nav a:hover { background-color: #555; }
+    h2 { color: #333; }
+    form { background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+    input, select { margin-right: 10px; padding: 8px; }
+    button { background-color: #17a2b8; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; }
+    button:hover { background-color: #138496; }
+    table { width: 100%; border-collapse: collapse; background-color: white; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+    th { background-color: #f2f2f2; font-weight: bold; }
+    tr:hover { background-color: #f5f5f5; }
+    .no-results { text-align: center; font-style: italic; color: #666; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/">Accueil</a>
+    <a href="/ajouter">Ajouter Produit</a>
+    <a href="/recherche">Rechercher</a>
+    <a href="/stats">Statistiques</a>
+  </nav>
+
+  <h2>Recherche de Produits</h2>
+
+  <form method="get">
+    <select name="categorie">
+      <option value="">Toutes les catégories</option>
+      <option value="Fourniture">Fourniture</option>
+      <option value="Accessoire">Accessoire</option>
+      <option value="Électronique">Électronique</option>
+      <option value="Autre">Autre</option>
+    </select>
+
+    <input type="number" name="prix_min" placeholder="Prix min" value="<%= filtres.prix_min || '' %>">
+    <input type="number" name="prix_max" placeholder="Prix max" value="<%= filtres.prix_max || '' %>">
+    <label>
+      <input type="checkbox" name="en_stock" <%= filtres.en_stock ? 'checked' : '' %>> En stock uniquement
+    </label>
+    <button type="submit">Rechercher</button>
+  </form>
+
+  <h3>Résultats de la Recherche</h3>
+
+  <% if (produits.length === 0) { %>
+    <p class="no-results">Aucun produit trouvé avec ces critères.</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Prix</th>
+          <th>Quantité</th>
+          <th>Catégorie</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% produits.forEach(p => { %>
+          <tr>
+            <td><%= p.id %></td>
+            <td><%= p.nom %></td>
+            <td><%= p.prix %> FCFA</td>
+            <td><%= p.quantite %></td>
+            <td><%= p.categorie %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</body>
+</html>

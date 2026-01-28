@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vendre Produit - Magasin</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+    nav { background-color: #333; padding: 10px; margin-bottom: 20px; }
+    nav a { color: white; text-decoration: none; margin-right: 15px; padding: 5px 10px; border-radius: 4px; }
+    nav a:hover { background-color: #555; }
+    h2 { color: #333; }
+    form { background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); max-width: 400px; }
+    input { display: block; width: 100%; margin-bottom: 10px; padding: 8px; }
+    button { background-color: #28a745; color: white; border: none; padding: 10px; border-radius: 4px; cursor: pointer; }
+    button:hover { background-color: #218838; }
+    .error { color: red; margin-bottom: 10px; }
+    .info { background-color: #e9ecef; padding: 10px; border-radius: 4px; margin-bottom: 15px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/">Accueil</a>
+    <a href="/ajouter">Ajouter Produit</a>
+    <a href="/recherche">Rechercher</a>
+    <a href="/stats">Statistiques</a>
+  </nav>
+
+  <h2>Vendre Produit: <%= produit.nom %></h2>
+
+  <div class="info">
+    <strong>Stock actuel:</strong> <%= produit.quantite %> unités<br>
+    <strong>Prix unitaire:</strong> <%= produit.prix %> FCFA
+  </div>
+
+  <% if (erreur) { %>
+    <p class="error"><%= erreur %></p>
+  <% } %>
+
+  <form method="post" action="/produits/<%= produit.id %>/vendre">
+    <label for="quantite_vendue">Quantité à vendre:</label>
+    <input type="number" id="quantite_vendue" name="quantite_vendue" min="1" max="<%= produit.quantite %>" required>
+
+    <button type="submit">Vendre</button>
+    <a href="/" style="display: inline-block; margin-top: 10px; color: #6c757d; text-decoration: none;">Annuler</a>
+  </form>
+</body>
+</html>

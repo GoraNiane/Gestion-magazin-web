@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magasin - Liste des Produits</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f4f4f4;
+    }
+    nav {
+      background-color: #333;
+      padding: 10px;
+      margin-bottom: 20px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-right: 15px;
+      padding: 5px 10px;
+      border-radius: 4px;
+    }
+    nav a:hover {
+      background-color: #555;
+    }
+    h2 {
+      color: #333;
+      text-align: center;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background-color: #f2f2f2;
+      font-weight: bold;
+    }
+    tr:hover {
+      background-color: #f5f5f5;
+    }
+    .actions a {
+      color: #007bff;
+      text-decoration: none;
+      margin-right: 10px;
+    }
+    .actions a:hover {
+      text-decoration: underline;
+    }
+    .actions button {
+      background-color: #dc3545;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .actions button:hover {
+      background-color: #c82333;
+    }
+    .no-products {
+      text-align: center;
+      font-style: italic;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/">Accueil</a>
+    <a href="/ajouter">Ajouter Produit</a>
+    <a href="/recherche">Rechercher</a>
+    <a href="/stats">Statistiques</a>
+  </nav>
+
+  <h2>Liste des Produits</h2>
+
+  <% if (produits.length === 0) { %>
+    <p class="no-products">Aucun produit disponible.</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Prix</th>
+          <th>Quantité</th>
+          <th>Catégorie</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% produits.forEach(p => { %>
+          <tr>
+            <td><%= p.id %></td>
+            <td><%= p.nom %></td>
+            <td><%= p.prix %> FCFA</td>
+            <td><%= p.quantite %></td>
+            <td><%= p.categorie %></td>
+            <td class="actions">
+              <a href="/modifier/<%= p.id %>">Modifier</a>
+              <% if (p.quantite > 0) { %>
+                <a href="/vendre/<%= p.id %>">Vendre</a>
+              <% } %>
+              <% if (p.quantite == 0) { %>
+                <form action="/produits/<%= p.id %>/supprimer" method="post" style="display:inline">
+                  <button type="submit" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce produit ?')">Supprimer</button>
+                </form>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</body>
+</html>

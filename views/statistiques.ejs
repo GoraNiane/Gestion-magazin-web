@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistiques - Magasin</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+    nav { background-color: #333; padding: 10px; margin-bottom: 20px; }
+    nav a { color: white; text-decoration: none; margin-right: 15px; padding: 5px 10px; border-radius: 4px; }
+    nav a:hover { background-color: #555; }
+    h2 { color: #333; text-align: center; }
+    .stats { background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); max-width: 600px; margin: 0 auto; }
+    .stat-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; }
+    .stat-item:last-child { border-bottom: none; }
+    .stat-label { font-weight: bold; }
+    .stat-value { color: #007bff; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/">Accueil</a>
+    <a href="/ajouter">Ajouter Produit</a>
+    <a href="/recherche">Rechercher</a>
+    <a href="/stats">Statistiques</a>
+  </nav>
+
+  <h2>Statistiques du Magasin</h2>
+
+  <div class="stats">
+    <div class="stat-item">
+      <span class="stat-label">Total Produits :</span>
+      <span class="stat-value"><%= stats.total_produits %></span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Total Articles en Stock :</span>
+      <span class="stat-value"><%= stats.total_articles_en_stock %></span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Valeur du Stock :</span>
+      <span class="stat-value"><%= stats.valeur_stock_fcfa %> FCFA</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Prix Moyen :</span>
+      <span class="stat-value"><%= stats.prix_moyen_fcfa %> FCFA</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Produits en Rupture de Stock :</span>
+      <span class="stat-value"><%= stats.produits_rupture_stock %></span>
+    </div>
+  </div>
+</body>
+</html>

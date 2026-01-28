@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajouter Produit - Magasin</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+    nav { background-color: #333; padding: 10px; margin-bottom: 20px; }
+    nav a { color: white; text-decoration: none; margin-right: 15px; padding: 5px 10px; border-radius: 4px; }
+    nav a:hover { background-color: #555; }
+    h2 { color: #333; }
+    form { background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); max-width: 400px; }
+    input, select { display: block; width: 100%; margin-bottom: 10px; padding: 8px; }
+    button { background-color: #28a745; color: white; border: none; padding: 10px; border-radius: 4px; cursor: pointer; }
+    button:hover { background-color: #218838; }
+    .error { color: red; }
+    .success { color: green; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/">Accueil</a>
+    <a href="/ajouter">Ajouter Produit</a>
+    <a href="/recherche">Rechercher</a>
+    <a href="/stats">Statistiques</a>
+  </nav>
+
+  <h2>Ajouter un Produit</h2>
+
+  <% if (erreur) { %>
+    <p class="error"><%= erreur %></p>
+  <% } %>
+
+  <form method="post" action="/produits">
+    <input name="nom" placeholder="Nom" value="<%= valeurs.nom || '' %>"><br>
+    <input name="prix" type="number" placeholder="Prix" value="<%= valeurs.prix || '' %>"><br>
+    <input name="quantite" type="number" placeholder="Quantité" value="<%= valeurs.quantite || '' %>"><br>
+
+    <select name="categorie">
+      <option value="">Catégorie</option>
+      <option value="Fourniture" <%= valeurs.categorie === 'Fourniture' ? 'selected' : '' %>>Fourniture</option>
+      <option value="Accessoire" <%= valeurs.categorie === 'Accessoire' ? 'selected' : '' %>>Accessoire</option>
+      <option value="Électronique" <%= valeurs.categorie === 'Électronique' ? 'selected' : '' %>>Électronique</option>
+      <option value="Autre" <%= valeurs.categorie === 'Autre' ? 'selected' : '' %>>Autre</option>
+    </select><br>
+
+    <button type="submit">Ajouter</button>
+    <a href="/" style="display: inline-block; margin-top: 10px; color: #6c757d; text-decoration: none;">Annuler</a>
+  </form>
+</body>
+</html>
